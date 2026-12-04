@@ -1,0 +1,27 @@
+# The JNI bridge between the Kotlin library and PVC's Rust client, pvc-client-core.
+[package]
+name = "pvc-bridge"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+# Not part of the PVC workspace, whose lock file we do not use.
+[workspace]
+
+[lib]
+name = "pvc_bridge"
+crate-type = ["staticlib"]
+
+[dependencies]
+anyhow = "1"
+futures = "0.3"
+jni = "0.21"
+pvc-client-core = { path = "../third_party/private-verifiable-compute/common/pvc-client-core", default-features = false, features = ["noise", "base64", "attestation"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+# Android has no system OpenSSL; reqwest's native TLS needs one built in.
+openssl = { version = "0.10", features = ["vendored"] }
+
+[patch.crates-io]
+blind-rsa-signatures = { path = "../third_party/private-verifiable-compute/vendor/blind-rsa-signatures" }

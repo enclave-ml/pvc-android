@@ -1,0 +1,8 @@
+/* Symbols libpvc_bridge.so exports: the JNI functions. Everything else stays internal. */
+{
+    global:
+        Java_*;
+        JNI_OnLoad;
+    local:
+        *;
+};

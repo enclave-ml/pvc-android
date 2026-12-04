@@ -1,0 +1,10 @@
+# Build outputs
+target/
+build/
+.gradle/
+.cxx/
+.kotlin/
+local.properties
+
+# macOS
+.DS_Store
